@@ -14,7 +14,7 @@ Tu obtiens une vue 3D à tourner et à zoomer, des plans cotés, une notice pas 
 
 ## Installer
 
-1. Télécharge [atelier-briques.zip](../../raw/main/atelier-briques.zip), puis décompresse-le. Le même contenu est lisible ici, dans le dossier [atelier-briques](atelier-briques).
+1. Télécharge [atelier-briques.zip](https://github.com/Anto1317/atelier-briques/raw/main/atelier-briques.zip), puis décompresse-le. Le même contenu est lisible ici, dans le dossier [atelier-briques](atelier-briques).
 2. Place le dossier `atelier-briques` dans `~/.claude/skills/` (sous Windows : `C:\Users\ton-nom\.claude\skills\`). Le fichier doit se trouver ici : `~/.claude/skills/atelier-briques/SKILL.md`.
 3. Ouvre une nouvelle session Claude Code.
 
