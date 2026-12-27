@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{titre}}</title>
+<meta name="claude:search" content="{{recherche}}">
+<meta name="theme-color" content="#1d1e23">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>:root{--red:{{accent}};--n:{{lettres}};--m:{{mot}}}</style>
+</head><body data-tab="vue" data-intro>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-frame" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+<symbol id="i-turn" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></symbol>
+<symbol id="i-town" viewBox="0 0 24 24"><path d="M3 20h18M5 20V10l4-4 4 4v10M13 20v-7h6v7M8 20v-4h2v4"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 7h16M4 4v6M20 4v6M7 15h10M7 19h6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h10v11H9zM15 9V4H5v11h4"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 15h16M10 15v5M8 11V8h8v3"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.500-4.500-2-8-2v14c3.500 0 6 .5 8 2 2-1.500 4.500-2 8-2V4c-3.500 0-6 .5-8 2zM12 6v14"/></symbol>
+<symbol id="i-brick" viewBox="0 0 24 24"><path d="M3 9h18v10H3zM6 9V6h4v3M14 9V6h4v3"/></symbol>
+</defs></svg>
+<header><a id="home" href="#vue"><svg><use href="#i-brick"/></svg>{{titre}}</a></header>
+<nav aria-label="Sections"><a href="#vue"><svg><use href="#i-cube"/></svg>Vue 3D</a><a href="#plans"><svg><use href="#i-plan"/></svg>Plans</a><a href="#notice"><svg><use href="#i-book"/></svg>Notice</a><a href="#pieces"><svg><use href="#i-brick"/></svg>Pièces</a></nav>
+<main>
+<div id="stage">
+<h1>{{titre}}</h1>
+<canvas id="cv" tabindex="0" role="img" aria-label="Maquette 3D en briques : {{titre}}"></canvas><svg id="ink" aria-hidden="true"></svg>
+<p id="wait">Assemblage des briques…</p>
+<div id="lead"><p id="pitch"></p><div class="cta"><button id="enter" class="main">Explorer la maquette</button><a class="ghost" href="#notice">Ouvrir la notice</a></div></div>
+<div id="parts" class="only vue" role="group" aria-label="Isoler un élément"></div>
+<div id="tip"></div><div id="card" hidden></div>
+<dl id="sheet" class="only plans"></dl>
+<div class="bar views only vue" id="views" role="group" aria-label="Points de vue"></div>
+<div class="bar views only plans" id="planviews" role="group" aria-label="Plans"></div>
+<div class="bar tools" role="group" aria-label="Affichage">
+<button id="zi" aria-label="Zoomer" title="Zoomer"><svg><use href="#i-plus"/></svg></button><button id="zo" aria-label="Dézoomer" title="Dézoomer"><svg><use href="#i-minus"/></svg></button><button id="zr" aria-label="Recadrer" title="Recadrer"><svg><use href="#i-frame"/></svg></button><button id="names" class="only plans" aria-pressed="true" aria-label="Noms et cotes" title="Noms et cotes"><svg><use href="#i-tag"/></svg></button><button id="around" class="only notice" aria-pressed="false" aria-label="Montrer le reste de la maquette" title="Montrer le reste de la maquette"><svg><use href="#i-town"/></svg></button><button id="fs" aria-label="Plein écran" title="Plein écran"><svg><use href="#i-full"/></svg></button></div>
+<button id="rear" class="only notice" aria-pressed="false"><svg><use href="#i-turn"/></svg><span>Voir l'arrière</span></button>
+</div>
+<aside id="panel" class="only notice" aria-label="Étape en cours">
+<label class="pick"><span>Partie</span><select id="sec"></select></label>
+<p id="num" aria-live="polite"></p>
+<div id="track"><div id="segs" aria-hidden="true"></div><input id="range" type="range" min="1" aria-label="Aller à une étape"></div>
+<p id="hint"></p><h2 id="needT"></h2><ul id="need"></ul>
+<div class="walk"><button id="prev" aria-label="Étape précédente" title="Étape précédente"><svg><use href="#i-prev"/></svg></button><button id="play" aria-label="Lecture automatique" title="Lecture automatique"><svg><use href="#i-play"/></svg></button><button id="next">Étape suivante<svg><use href="#i-next"/></svg></button></div>
+</aside>
+<section id="list" class="only pieces" aria-labelledby="sumT"><div class="wrap">
+<div class="top"><h2 id="sumT"></h2><p id="sumP"></p></div>
+<div id="hues" role="group" aria-label="Filtrer par couleur"></div>
+<div class="acts"><input id="find" type="search" placeholder="Nom, couleur ou référence" aria-label="Chercher une pièce"><button id="cpR"><svg><use href="#i-copy"/></svg>Copier pour Rebrickable</button><button id="cpL"><svg><use href="#i-copy"/></svg>Copier pour LEGO.com</button></div>
+<p id="said" aria-live="polite"></p>
+<div id="lots"></div>
+<p class="fine"><span id="fine"></span> Livraison non comprise. Création originale, non officielle : LEGO® est une marque du groupe LEGO, qui ne parraine pas ce projet.</p></div></section>
+</main>
+<script src="scene-data.js"></script><script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script><script src="lego3d.js"></script><script src="etapes.js"></script><script src="app.js"></script>
+</body></html>
